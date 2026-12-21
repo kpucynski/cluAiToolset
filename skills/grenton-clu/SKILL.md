@@ -78,9 +78,9 @@ Use this section first. Read from the docs only the section a task names here, b
 
 Done by the toolset itself (`02-project-package.md`, "Supported edits"): new script (with parameters), new user feature,
 change of an object property, changed script text, event commands of an object or controller (at most 4 per event),
-renames of a controller, object (module IO or virtual) and script, new timer, the send flag. Done by the operator in
-OM (you describe the clicks): new modules, IO objects, virtual objects other than timers (thermostat, presence, HTTP),
-any deletion, renaming a tree folder or a user feature, moving a module.
+renames of a controller, object (module IO or virtual), script and user feature, new timer, the send flag. Done by
+the operator in OM (you describe the clicks): new modules, IO objects, virtual objects other than timers (thermostat,
+presence, HTTP), any deletion, renaming a tree folder, moving a module.
 
 Commands (`<python> -I <toolset>/tools/<tool>`, `<python>` = the path named under "Where the toolset is"; the
 syntax is in each tool's docstring; put a `<toolset>` path in quotes when it contains spaces):
@@ -136,7 +136,8 @@ Manifest, every key (`02-project-package.md`, "Building a new package"; all but 
   "properties": [{"object": "thermo_living", "property": "Source", "old": "<old value>", "new": "<new value>"}],
   "events": [{"object": "window_living", "event": "OnSwitchOn", "commands": ["CLU221000001->calc(\"living\")"]}],
   "version_check": [{"controller": "CLU221000001", "script": "onInit"}],
-  "renames": [{"kind": "controller|object|script", "old": "A", "new": "B", "controller": "only for a script"}],
+  "renames": [{"kind": "controller|object|script|feature", "old": "A", "new": "B",
+               "controller": "only for a script or a user feature"}],
   "timers": [{"controller": "CLU221000001", "name": "timer5min", "time_ms": 300000, "mode": 1}],
   "convert_visual": false
 }
