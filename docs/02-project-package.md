@@ -29,6 +29,12 @@ before you build: building on an older package silently drops their change.
 - Every object is written in full once, as an element with `id="N"`, and referred to elsewhere as `reference="N"`.
   The first place an object appears holds its full definition, which can be deep inside another object (a controller's
   definition can sit inside the first IO element that refers to it).
+- Which object carries a controller's definition depends on where OM first writes it. On a main CLU and on a Wi-Fi
+  device it was a module IO, with the controller nested in its module. On Gates it was a peripheral object of the
+  Gate itself: an HTTP request (`ProgrammablePeripheryCLU`) on a Gate HTTP, a Modbus object on a Gate Modbus and the
+  Satel module (`HardwarePeripheryCLU`) on a Gate Alarm, with the full `<clu id="N">` between the object's element
+  head and its `<name>` (confirmed in snapshot, op. 2026-12-21). Deleting such an object in OM removes the controller
+  definition with it (unconfirmed).
 - OM objects also carry a numeric `<id>` (object id). Both numberings must stay unique.
 - The tree of the project is a hierarchy of `TreeObject` elements: `System` > `Object Manager` > one node per
   controller > folders and objects. Each controller node has one folder of type `SCRIPT_CONTAINER` with one
@@ -97,6 +103,18 @@ longer name (also in a comment), when `<old>` is used in code other than through
 `getVar("<old>")` call, any string or long string; `<other controller>-><old>` is another feature and is left alone),
 and when an interface file names `<old>` in any other way than as a user feature of that controller, or cannot be
 read. In comments a bare `<old>` stays and `<controller>-><old>` changes like code.
+
+An object that carries its controller's definition between its element head and its `<name>` (see "How system.xml is
+built") is not found by the toolset: `omp.py build` stops with `object <name> not found`, `rename_object` and
+`set_event_commands` with `0 definitions found` and `set_property` with `0 matches` (toolset behaviour, checked on a
+real project, op. 2026-12-21). Only OM changes such an object. To keep every object in use changeable by the toolset
+(design decision, op. 2026-12-21), the operator, in OM: renames the carrying object to a placeholder whose name says
+what it holds (for example `Gate_HTTP_Controller_Placeholder`; one per controller, names are unique), creates a new
+object of the same type and settings under the name the project uses, and the package after that save points the
+scripts and event commands at the new object (OM's rename changes every reference to the placeholder name, from OM
+code). The placeholder is never used, edited or deleted; a Modbus placeholder gets `RefreshInterval` 0 (design
+decision). A Satel module is not replaced this way (design decision, op. 2026-12-21): it holds the alarm panel's
+address and keys, and it stays the one object of its Gate that only OM changes.
 
 Everything else is done by the operator in OM and you list it in the hand-over: new modules, IO objects, virtual
 objects other than timers (thermostats, presence, HTTP objects), deleting anything.

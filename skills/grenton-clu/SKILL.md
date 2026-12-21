@@ -80,7 +80,10 @@ Done by the toolset itself (`02-project-package.md`, "Supported edits"): new scr
 change of an object property, changed script text, event commands of an object or controller (at most 4 per event),
 renames of a controller, object (module IO or virtual), script and user feature, new timer, the send flag. Done by
 the operator in OM (you describe the clicks): new modules, IO objects, virtual objects other than timers (thermostat,
-presence, HTTP), any deletion, renaming a tree folder, moving a module.
+presence, HTTP), any deletion, renaming a tree folder, moving a module. An object that carries its Gate's controller
+definition (an HTTP request, Modbus object or Satel module) is changed only in OM; replace an HTTP request or Modbus
+object by a placeholder and a new object as `02-project-package.md` "Supported edits" describes (a Satel module
+stays as it is).
 
 Commands (`<python> -I <toolset>/tools/<tool>`, `<python>` = the path named under "Where the toolset is"; the
 syntax is in each tool's docstring; put a `<toolset>` path in quotes when it contains spaces):

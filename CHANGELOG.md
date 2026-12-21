@@ -16,6 +16,16 @@ All notable changes of cluAiToolset. Format: Keep a Changelog; versions: SemVer.
   rename (from OM code); not yet opened in the OM GUI or sent (unconfirmed). `omp.py build` and
   `omp.py diff --manifest` follow the renamed feature and the changed interface files.
 
+### Documentation
+
+- `02-project-package.md` and the skill: an object can carry its controller's definition. On Gates it is a
+  peripheral object of the Gate (HTTP request, Modbus object, Satel module; confirmed in snapshot); the toolset does
+  not find such an object (`omp.py build`, `rename_object`, `set_property`, `set_event_commands`, each with its
+  error text; checked on a real project). Separate review: findings on error texts, the Satel case in the skill and
+  missing trust labels fixed before the commit. New design decision (operator, 2026-12-21): the operator replaces it
+  in OM by a placeholder named after what it holds and a new object under the used name; a Satel module cannot be
+  replaced and stays OM-only.
+
 ### Fixed
 
 - `tests/test_docs.py`: the forbidden-content test no longer reads the git-ignored `work/` and `.local/` folders
